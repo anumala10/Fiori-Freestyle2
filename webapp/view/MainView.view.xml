@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="demo.demo1.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+    <App>
+        <Page title="Invoice Approval App">
+            <content>
+                <HBox width="100%" renderType="Bare" class="sapUiMediumMargin">
+
+                    <VBox width="35%" class="sapUiSmallMarginEnd">
+                        <Title text="Invoices" level="H3" />
+                        <SearchField
+                            width="100%"
+                            placeholder="Search by Invoice ID or Vendor"
+                            liveChange=".onSearch" />
+
+                        <List
+                            id="invoiceList"
+                            class="sapUiSmallMarginTop"
+                            mode="SingleSelectMaster"
+                            includeItemInSelection="true"
+                            selectionChange=".onSelectionChange"
+                            updateFinished=".onListUpdateFinished"
+                            items="{invoices>/Invoices}"
+                            noDataText="No invoices found">
+
+                            <items>
+                                <ObjectListItem
+                                    title="{invoices>InvoiceId}"
+                                    intro="{invoices>Vendor}"
+                                    number="{invoices>Amount}"
+                                    numberUnit="{invoices>Currency}"
+                                    type="Active">
+
+                                    <firstStatus>
+                                        <ObjectStatus
+                                            text="{invoices>Status}"
+                                            state="{
+                                                path: 'invoices>Status',
+                                                formatter: '.formatter.statusState'
+                                            }" />
+                                    </firstStatus>
+
+                                    <attributes>
+                                        <ObjectAttribute text="{invoices>Description}" />
+                                    </attributes>
+                                </ObjectListItem>
+                            </items>
+                        </List>
+                    </VBox>
+
+                    <VBox width="65%">
+                        <Title text="Details" level="H3" />
+
+                        <MessageStrip
+                            class="sapUiSmallMarginTop"
+                            text="Select an invoice from the list to view details."
+                            showIcon="true"
+                            visible="{= !${selected>/InvoiceId} }" />
+
+                        <Panel
+                            class="sapUiSmallMarginTop"
+                            headerText="Invoice Details"
+                            visible="{= !!${selected>/InvoiceId} }">
+
+                            <content>
+                                <ObjectHeader
+                                    title="{selected>/InvoiceId}"
+                                    number="{selected>/Amount}"
+                                    numberUnit="{selected>/Currency}">
+
+                                    <statuses>
+                                        <ObjectStatus
+                                            text="{selected>/Status}"
+                                            state="{
+                                                path: 'selected>/Status',
+                                                formatter: '.formatter.statusState'
+                                            }" />
+                                    </statuses>
+                                </ObjectHeader>
+
+                                <f:SimpleForm
+                                    editable="false"
+                                    layout="ResponsiveGridLayout">
+
+                                    <Label text="Vendor" />
+                                    <Text text="{selected>/Vendor}" />
+
+                                    <Label text="Description" />
+                                    <Text text="{selected>/Description}" />
+
+                                    <Label text="Created On" />
+                                    <Text text="{selected>/CreatedOn}" />
+
+                                    <Label text="Current Status" />
+                                    <Text text="{selected>/Status}" />
+                                </f:SimpleForm>
+
+                                <Toolbar class="sapUiSmallMarginTop">
+                                    <ToolbarSpacer />
+                                    <Button
+                                        text="Approve"
+                                        type="Accept"
+                                        press=".onApprove"
+                                        enabled="{= ${selected>/Status} === 'Pending' }" />
+                                    <Button
+                                        text="Reject"
+                                        type="Reject"
+                                        press=".onReject"
+                                        enabled="{= ${selected>/Status} === 'Pending' }" />
+                                </Toolbar>
+                            </content>
+                        </Panel>
+                    </VBox>
+
+                </HBox>
+            </content>
+        </Page>
+    </App>
+</mvc:View>

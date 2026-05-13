@@ -1,0 +1,40 @@
+{
+  "Invoices": [
+    {
+      "InvoiceId": "INV-1001",
+      "Vendor": "ABC Supplies",
+      "Amount": 1250,
+      "Currency": "INR",
+      "Status": "Pending",
+      "Description": "Office chairs purchase",
+      "CreatedOn": "2026-05-01"
+    },
+    {
+      "InvoiceId": "INV-1002",
+      "Vendor": "TechVision Pvt Ltd",
+      "Amount": 8700,
+      "Currency": "INR",
+      "Status": "Approved",
+      "Description": "Laptop procurement",
+      "CreatedOn": "2026-05-02"
+    },
+    {
+      "InvoiceId": "INV-1003",
+      "Vendor": "City Stationers",
+      "Amount": 540,
+      "Currency": "INR",
+      "Status": "Pending",
+      "Description": "Printer paper and pens",
+      "CreatedOn": "2026-05-03"
+    },
+    {
+      "InvoiceId": "INV-1004",
+      "Vendor": "Metro Electricals",
+      "Amount": 3150,
+      "Currency": "INR",
+      "Status": "Rejected",
+      "Description": "Electrical maintenance materials",
+      "CreatedOn": "2026-05-04"
+    }
+  ]
+}
